@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#17110c"/>
+  <!-- Outer Root Authority Ribbon -->
+  <path
+    d="M32 7L10 15.8V30.5C10 45.2 19.3 56.1 32 59.5C44.7 56.1 54 45.2 54 30.5V15.8L32 7ZM47.8 30.3C47.8 41.6 40.9 50.1 32 53C23.1 50.1 16.2 41.6 16.2 30.3V19.9L32 13.5L47.8 19.9V30.3Z"
+    fill="#fffdf8"
+  />
+  <!-- Middle Monotonic Subset Ribbon -->
+  <path
+    d="M32 18.2L20.8 22.8V30.2C20.8 38.4 25.5 44.6 32 46.9C38.5 44.6 43.2 38.4 43.2 30.2V22.8L32 18.2ZM37.8 30C37.8 35.4 35.4 39.5 32 41.1C28.6 39.5 26.2 35.4 26.2 30V26.2L32 23.8L37.8 26.2V30Z"
+    fill="#f05a16"
+  />
+  <!-- Deterministic Interceptor Horizon Slice & Core Lock -->
+  <path
+    d="M12 37.5L52 25.5"
+    stroke="#17110c"
+    stroke-width="6.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M13.5 37L50.5 26"
+    stroke="#d3f35b"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <circle cx="32" cy="31.5" r="4.2" fill="#d3f35b" stroke="#17110c" stroke-width="2.2"/>
+</svg>
