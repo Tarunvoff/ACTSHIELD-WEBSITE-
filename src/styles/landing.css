@@ -1,0 +1,2088 @@
+/* ==========================================================================
+   ActShield Landing System — Editorial Poster Islands & Interactive Stages
+   ========================================================================== */
+
+.page-shell {
+  position: relative;
+  padding-bottom: var(--gut);
+}
+
+/* Custom Atmospheric Cursor Follower (Desktop Pointer Only) */
+.custom-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--chalk);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: translate3d(-50%, -50%, 0) scale(0.85);
+  opacity: 0;
+  transition: width 0.28s var(--ease), height 0.28s var(--ease), padding 0.28s var(--ease),
+    background-color 0.25s var(--ease), opacity 0.25s var(--ease);
+  will-change: transform;
+  box-shadow: 0 8px 22px -6px rgba(23, 17, 12, 0.35);
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.has-label {
+  padding: 6px 13px;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Floating Chalk Pill Navigation */
+.bnav-wrap {
+  position: fixed;
+  top: clamp(12px, 1.5vw, 22px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--gut) + 8px);
+  pointer-events: none;
+}
+
+.bnav {
+  pointer-events: auto;
+  width: min(1200px, 100%);
+  background: var(--chalk);
+  border-radius: 999px;
+  padding: 7px 8px 7px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 14px 36px -16px rgba(23, 17, 12, 0.48), 0 0 0 1px rgba(23, 17, 12, 0.06);
+}
+
+.bnav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bnav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bnav-link {
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color 0.25s var(--ease);
+}
+
+.bnav-link:hover {
+  background-color: rgba(23, 17, 12, 0.08);
+}
+
+.bnav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Typography Scale — Monumental Poster Display */
+.shout {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.006em;
+  text-wrap: balance;
+}
+
+.shout-hero {
+  font-size: clamp(2.55rem, 7.5vw, 7.4rem);
+}
+
+.shout-lg {
+  font-size: clamp(2.2rem, 6.5vw, 6.4rem);
+}
+
+.shout-md {
+  font-size: clamp(1.92rem, 4.9vw, 4.7rem);
+  line-height: 0.88;
+}
+
+.shout-sm {
+  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
+  line-height: 0.9;
+}
+
+.lede {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.04rem, 1.25vw, 1.24rem);
+  font-weight: 450;
+  line-height: 1.42;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+/* Masked Line Reveals */
+.motion-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.motion-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Buttons & Tactile Pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1;
+  padding: 0.82em 1.32em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.32s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97) !important;
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.btn-ink:hover {
+  background: #281f17;
+}
+
+.btn-chalk {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.btn-lg {
+  font-size: 1.12rem;
+  padding: 1.05em 1.72em;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.btn-ghost:hover {
+  background: rgba(23, 17, 12, 0.08);
+}
+
+.btn-ghost-chalk {
+  background: transparent;
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 2px rgba(255, 253, 248, 0.55);
+}
+
+.btn-ghost-chalk:hover {
+  background: rgba(255, 253, 248, 0.12);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  padding: 8px 14px;
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.tag-ink {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.tag-lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.tag-orange {
+  background: var(--orange);
+  color: var(--chalk);
+}
+
+/* Color-Blocked Rounded Islands */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+.island {
+  margin: var(--gut) var(--gut) 0;
+  border-radius: var(--rad);
+  padding: var(--pad);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Tactile Editorial Film-Grain Overlay on Islands (Anti-Banding + Poster Texture) */
+.island::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-svg);
+  background-size: 180px 180px;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.island > * {
+  position: relative;
+  z-index: 2;
+}
+
+.island-orange {
+  background-color: var(--orange);
+  background-image: var(--mesh-orange);
+  color: var(--ink);
+}
+
+.island-sun {
+  background-color: var(--sun);
+  background-image: var(--mesh-sun);
+  color: var(--ink);
+}
+
+.island-ink {
+  background-color: var(--ink);
+  background-image: var(--mesh-ink);
+  color: var(--bone);
+}
+
+.island-cobalt {
+  background-color: var(--cobalt);
+  background-image: var(--mesh-cobalt);
+  color: var(--chalk);
+}
+
+.island-lime {
+  background-color: var(--lime);
+  background-image: var(--mesh-lime);
+  color: var(--ink);
+}
+
+.island-pink {
+  background-color: var(--pink);
+  background-image:
+    radial-gradient(at 82% 18%, oklch(0.88 0.11 345 / 0.7), transparent 52%),
+    radial-gradient(at 15% 84%, oklch(0.74 0.18 328 / 0.45), transparent 54%),
+    linear-gradient(in oklch 140deg, #ffadf0 0%, #ff9be5 100%);
+  color: var(--ink);
+}
+
+.brand-emblem {
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+.bnav-brand:hover .brand-emblem {
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.bnav-wordmark-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bnav-version-chip {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(23, 17, 12, 0.08);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   01. HERO ISLAND — Self-Playing Runtime Interceptor Stage
+   ========================================================================== */
+.hero-island {
+  padding-top: calc(clamp(74px, 8vw, 102px));
+  min-height: min(880px, 95svh);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: rgba(23, 17, 12, 0.12);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.hero-cta-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hero-prompt-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1.8px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.hero-prompt-btn:hover {
+  background: rgba(23, 17, 12, 0.08);
+}
+
+/* Right Stage: Browser / Runtime Monitor Frame + Overlapping 3D Sentinel */
+.hero-stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-window {
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: clamp(14px, 1.5vw, 22px);
+  box-shadow: 0 32px 58px -28px rgba(23, 17, 12, 0.78), 0 0 0 1px rgba(23, 17, 12, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-window-bar {
+  background: var(--bone);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(23, 17, 12, 0.08);
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(23, 17, 12, 0.22);
+}
+
+.window-url {
+  flex: 1;
+  min-width: 0;
+  max-width: 340px;
+  background: var(--chalk);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.window-url span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-body {
+  padding: clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 365px;
+}
+
+/* Highlighted Orange Interceptor Callout Frame */
+.intercept-callout {
+  position: relative;
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(240, 90, 22, 0.04);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.intercept-callout.is-allow {
+  border-color: #1f8a3b;
+  background: rgba(31, 138, 59, 0.05);
+}
+
+.intercept-badge {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  background: var(--orange);
+  color: var(--chalk);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.intercept-callout.is-allow .intercept-badge {
+  background: #1f8a3b;
+}
+
+.stage-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stage-kv {
+  background: var(--bone);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.stage-kv-label {
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.stage-kv-val {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.stage-code-line {
+  background: var(--ink);
+  color: var(--bone);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.verdict-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.verdict-pill {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.verdict-pill.block {
+  background: var(--orange);
+  color: var(--chalk);
+}
+
+.verdict-pill.revoke {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.verdict-pill.quarantine {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.verdict-pill.allow {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Floating 3D Cutout Sentinel Overlapping Top-Right of Window */
+.hero-cutout-float {
+  position: absolute;
+  right: -16px;
+  top: -46px;
+  width: clamp(92px, 7.8vw, 118px);
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 24px rgba(23, 17, 12, 0.38));
+}
+
+/* Scenario Switcher Pills + Auto-Play Progress Bar */
+.scenario-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scenario-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 2px solid rgba(23, 17, 12, 0.25);
+  background: rgba(255, 253, 248, 0.82);
+  color: var(--ink);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.scenario-pill.is-active {
+  border-color: var(--ink);
+  background: var(--chalk);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px rgba(23, 17, 12, 0.55);
+}
+
+.scenario-pill-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bone);
+  padding: 2px;
+  object-fit: contain;
+}
+
+.scenario-pill-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   02. OUTCOME BAND (Bone Canvas)
+   ========================================================================== */
+.outcome-band {
+  padding: clamp(54px, 7vw, 96px) calc(var(--gut) + var(--pad)) clamp(44px, 5.5vw, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.6vw, 44px);
+}
+
+.outcome-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+}
+
+.outcome-accent {
+  color: var(--orange);
+}
+
+.demo-trigger-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.demo-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--chalk);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 28px 9px 10px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: clamp(1.08rem, 1.45vw, 1.38rem);
+  cursor: pointer;
+  box-shadow: 0 22px 44px -20px rgba(23, 17, 12, 0.55);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.demo-trigger-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.demo-thumb-pill {
+  position: relative;
+  width: 84px;
+  height: 50px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--orange), var(--cobalt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   03. SUN-YELLOW TELEMETRY & DECISION SIGNALS ISLAND
+   ========================================================================== */
+.signals-island {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vw, 44px);
+  padding-bottom: 0;
+}
+
+.signals-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.signals-known {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.signals-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.signals-col-title {
+  font-family: var(--font-condensed);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.signal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signal-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  opacity: 0.45;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.signal-item.is-active {
+  opacity: 1;
+}
+
+.signal-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(23, 17, 12, 0.3);
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.signal-item.is-active .signal-icon-circle {
+  background: var(--ink);
+  color: var(--sun);
+  border-color: var(--ink);
+}
+
+.signal-item.is-alert .signal-icon-circle {
+  background: var(--orange);
+  color: var(--chalk);
+  border-color: var(--orange);
+}
+
+.signal-meta-label {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(23, 17, 12, 0.68);
+  line-height: 1.1;
+}
+
+.signal-meta-value {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* Bottom Row of 4 Tactile 3D Actor Cutouts */
+.actor-lineup {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: end;
+  padding-top: 8px;
+}
+
+.actor-slot {
+  position: relative;
+  border: 0;
+  background: rgba(255, 253, 248, 0.34);
+  border-radius: 22px 22px 0 0;
+  padding: 18px 16px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.actor-slot:hover {
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.actor-slot.is-selected {
+  background: var(--chalk);
+  transform: translateY(-4px);
+  box-shadow: 0 -16px 36px -20px rgba(23, 17, 12, 0.4);
+}
+
+.actor-slot img {
+  height: clamp(118px, 13vw, 170px);
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(1) contrast(0.95);
+  transition: filter 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.actor-slot:hover img {
+  filter: grayscale(0.35);
+}
+
+.actor-slot.is-selected img {
+  filter: grayscale(0) drop-shadow(0 14px 18px rgba(23, 17, 12, 0.25));
+  transform: scale(1.05);
+}
+
+.actor-slot-name {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.actor-slot-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   04. DARK INK INSTALL & SDK/CLI ISLAND
+   ========================================================================== */
+.install-island {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.8vw, 34px);
+}
+
+.install-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.install-tab {
+  border: 1.5px solid rgba(243, 239, 230, 0.22);
+  background: transparent;
+  color: var(--bone);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.install-tab.is-active {
+  background: var(--bone);
+  color: var(--ink);
+  border-color: var(--bone);
+}
+
+.snippet-bar {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: clamp(18px, 2vw, 30px);
+  padding: clamp(16px, 2vw, 26px) clamp(18px, 2.4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.snippet-bar pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.84rem, 1.25vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.snippet-highlight {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--lime);
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+.ecosystem-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   05. DUAL BENTO PAIR (Pluggable AI Secura + APIRIS Statistical Drift)
+   ========================================================================== */
+.pair-grid {
+  margin: var(--gut) var(--gut) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gut);
+}
+
+.pair-grid .island {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 450px;
+}
+
+/* 8-Bar Ascending Statistical Drift & Posture Climb Chart */
+.climb-chart {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: clamp(6px, 0.8vw, 12px);
+  align-items: end;
+  height: 186px;
+  padding-top: 24px;
+}
+
+.climb-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 8px;
+}
+
+.climb-bar {
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(243, 239, 230, 0.24);
+  transform-origin: bottom center;
+  position: relative;
+  transition: filter 0.25s var(--ease);
+}
+
+.climb-bar.is-anomaly {
+  background: var(--pink);
+}
+
+.climb-bar.is-best {
+  background: var(--lime);
+}
+
+.climb-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   06. DETERMINISTIC CONTROL PLANE ISLAND (Interactive Live Dashboard)
+   ========================================================================== */
+.control-island {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(24px, 3.4vw, 48px);
+  align-items: center;
+}
+
+.control-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cp-dashboard-frame {
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 36px 64px -32px rgba(23, 17, 12, 0.72), 0 0 0 1px rgba(23, 17, 12, 0.08);
+  overflow: hidden;
+}
+
+.cp-topbar {
+  background: var(--ink);
+  color: var(--chalk);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cp-nav-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--bone);
+  border-bottom: 1px solid rgba(23, 17, 12, 0.09);
+  overflow-x: auto;
+}
+
+.cp-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.cp-tab-btn.is-active {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.cp-body {
+  padding: 18px;
+  min-height: 315px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.posture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.posture-card {
+  background: var(--bone);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.posture-score-num {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.cp-routes-marquee {
+  padding: 10px 16px;
+  background: var(--bone);
+  border-top: 1px solid rgba(23, 17, 12, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cp-route-chip {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(23, 17, 12, 0.07);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   07. 6-THREAT LANDSCAPE FAN STRIP
+   ========================================================================== */
+.threats-section {
+  padding: clamp(56px, 7vw, 96px) var(--gut) clamp(24px, 3vw, 40px);
+}
+
+.threats-header {
+  padding: 0 var(--pad);
+  margin-bottom: clamp(26px, 3.5vw, 44px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.threat-fan {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gut);
+}
+
+.threat-card {
+  position: relative;
+  border-radius: var(--rad-md);
+  min-height: 424px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease);
+}
+
+.threat-card:hover {
+  transform: translateY(-5px);
+}
+
+.threat-card-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.threat-card-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.42rem, 1.85vw, 1.95rem);
+  line-height: 0.89;
+  text-transform: uppercase;
+}
+
+.threat-card-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.threat-card-visual img {
+  max-height: 126px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 20px rgba(23, 17, 12, 0.34));
+  transition: transform 0.45s var(--ease);
+}
+
+.threat-card:hover .threat-card-visual img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.threat-facts-drawer {
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 13px;
+  box-shadow: 0 18px 30px -14px rgba(23, 17, 12, 0.55);
+  transition: transform 0.38s var(--ease);
+}
+
+.threat-facts-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.threat-facts-text {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   08. STICKY STACKING ARCHITECTURE SHOWCASE CARDS
+   ========================================================================== */
+.sticky-stack-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gut);
+  padding-top: var(--gut);
+}
+
+.case-island {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(24px, 3.4vw, 52px);
+  min-height: 530px;
+  box-shadow: 0 -18px 42px -28px rgba(23, 17, 12, 0.58);
+}
+
+@media (min-width: 960px) and (min-height: 680px) {
+  .case-island {
+    position: sticky;
+    top: calc(78px + var(--card-index, 0) * 14px);
+  }
+}
+
+.case-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.case-kpi-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-delta {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.2rem, 8.2vw, 7.8rem);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+
+.case-delta-caption {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.case-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+.case-variant-card {
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 34px -22px rgba(23, 17, 12, 0.45);
+}
+
+.case-variant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.case-variant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bone);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   09. STICKY-LEFT TECHNICAL FAQ ACCORDION (3px Ink Dividers)
+   ========================================================================== */
+.faq-section {
+  padding: clamp(64px, 8vw, 112px) calc(var(--gut) + var(--pad));
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.faq-sticky-head {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-top: 3px solid var(--ink);
+}
+
+.faq-item:last-child {
+  border-bottom: 3px solid var(--ink);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--font-condensed);
+  font-size: clamp(1.22rem, 1.75vw, 1.68rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus-icon {
+  flex-shrink: 0;
+  transition: transform 0.36s var(--ease);
+}
+
+.faq-item[open] .faq-plus-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  margin: 0 0 22px;
+  font-size: 1.04rem;
+  line-height: 1.52;
+  max-width: 64ch;
+  color: rgba(23, 17, 12, 0.86);
+}
+
+/* ==========================================================================
+   10. CLOSING CTA ISLAND & ROUNDED DARK INK FOOTER
+   ========================================================================== */
+.close-island {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 440px;
+}
+
+.close-artwork {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.close-artwork img {
+  max-height: 330px;
+  width: auto;
+  filter: drop-shadow(0 28px 34px rgba(23, 17, 12, 0.45));
+}
+
+.foot-island {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: clamp(28px, 3.2vw, 42px) var(--pad);
+}
+
+.foot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+
+.foot-links a {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--chalk);
+}
+
+.foot-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.foot-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: rgba(255, 253, 248, 0.64);
+  border-top: 1px solid rgba(255, 253, 248, 0.12);
+  padding-top: 18px;
+}
+
+/* ==========================================================================
+   MODAL — Interactive Causal Trace Replay
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(23, 17, 12, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(860px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: clamp(22px, 2.5vw, 34px);
+  padding: clamp(22px, 3vw, 38px);
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet 960px & Mobile 390px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .threat-fan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .bnav-links {
+    display: none;
+  }
+
+  .hero-island,
+  .outcome-top,
+  .signals-top-grid,
+  .pair-grid,
+  .control-island,
+  .case-island,
+  .faq-section,
+  .close-island {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-cutout-float {
+    display: none;
+  }
+
+  .faq-sticky-head {
+    position: static;
+  }
+
+  .actor-lineup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .posture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .bnav {
+    padding: 6px 6px 6px 14px;
+  }
+
+  .bnav-brand {
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bnav-hide-sm {
+    display: none;
+  }
+
+  .btn-lg {
+    font-size: 1rem;
+    padding: 0.92em 1.26em;
+  }
+
+  .hero-prompt-btn {
+    max-width: 100%;
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .signals-cols,
+  .stage-grid-row,
+  .posture-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .threat-fan {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+
+  .threat-card {
+    min-width: 256px;
+    min-height: 400px;
+    scroll-snap-align: start;
+  }
+
+  .snippet-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .close-artwork {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE ARCHITECTURE & WORKSPACE COMPONENTS
+   1. Blueprint Dot-Matrix Isometric Routing Stage
+   2. Token-Instance Ecosystem Tiles & DO / DON'T Invariant Card
+   3. 3-Pane Control Plane IDE + Policy Diff + Tilted SecOps Alert Card
+   4. Architectural Spec-Redline CTAs & Tactile Keycap Firewall Mini-Grid
+   ========================================================================== */
+
+.blueprint-stage {
+  position: relative;
+  background-color: var(--chalk);
+  background-image: var(--dot-grid-light);
+  background-size: 18px 18px;
+  border: 1.5px solid rgba(23, 17, 12, 0.14);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  padding: clamp(20px, 2.8vw, 36px);
+  box-shadow: 0 26px 52px -32px rgba(23, 17, 12, 0.35);
+}
+
+.crop-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  background: var(--cobalt);
+}
+
+.crop-mark::before {
+  width: 14px;
+  height: 2px;
+  top: 6px;
+  left: 0;
+}
+
+.crop-mark::after {
+  width: 2px;
+  height: 14px;
+  left: 6px;
+  top: 0;
+}
+
+.crop-tl { top: -7px; left: -7px; }
+.crop-tr { top: -7px; right: -7px; }
+.crop-bl { bottom: -7px; left: -7px; }
+.crop-br { bottom: -7px; right: -7px; }
+
+.iso-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.iso-packet-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iso-pill-btn {
+  border: 1.5px solid rgba(23, 17, 12, 0.18);
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.22s var(--ease);
+}
+
+.iso-pill-btn.is-active {
+  background: var(--ink);
+  color: var(--chalk);
+  border-color: var(--ink);
+}
+
+.iso-canvas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.iso-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+@keyframes dashPacket {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.iso-flow-pulse {
+  stroke-dasharray: 10 14;
+  animation: dashPacket 1.15s linear infinite;
+}
+
+.iso-telemetry-card {
+  background: var(--ink);
+  color: var(--bone);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+/* Token-Instance Ecosystem Grid (❖ adapter/framework/*) */
+.token-instance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.token-instance-card {
+  background: rgba(255, 253, 248, 0.06);
+  border: 1px solid rgba(255, 253, 248, 0.14);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+
+.token-instance-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 253, 248, 0.11);
+  border-color: var(--lime);
+}
+
+.token-instance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--chalk);
+}
+
+.token-glyph-path {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(243, 239, 230, 0.62);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.token-diamond {
+  color: var(--lime);
+  font-size: 0.78rem;
+}
+
+/* DO / DON'T Governance Invariant Standard Card */
+.do-dont-card {
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 20px 36px -24px rgba(23, 17, 12, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.do-dont-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.do-col {
+  border-top: 3px solid #1d8f3b;
+  padding-top: 8px;
+}
+
+.dont-col {
+  border-top: 3px solid var(--orange);
+  padding-top: 8px;
+}
+
+/* 3-Pane Control Plane IDE + Policy Diff + Tilted SecOps Alert */
+.cp-ide-shell {
+  position: relative;
+}
+
+.cp-3pane {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1.15fr) minmax(0, 0.85fr);
+  min-height: 335px;
+}
+
+.cp-sidebar-rail {
+  background: #f6f3eb;
+  border-right: 1px solid rgba(23, 17, 12, 0.09);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cp-rail-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 4px 8px 2px;
+}
+
+.cp-rail-item {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.16s var(--ease);
+}
+
+.cp-rail-item:hover {
+  background: rgba(23, 17, 12, 0.06);
+}
+
+.cp-rail-item.is-active {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.cp-diff-pane {
+  background: #14100d;
+  color: var(--bone);
+  border-left: 1px solid rgba(23, 17, 12, 0.12);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.diff-line-add {
+  background: rgba(211, 243, 91, 0.13);
+  color: var(--lime);
+  padding: 3px 7px;
+  border-radius: 5px;
+  border-left: 2px solid var(--lime);
+}
+
+.diff-line-del {
+  background: rgba(240, 90, 22, 0.16);
+  color: #ff9a6c;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border-left: 2px solid var(--orange);
+}
+
+.tilted-secops-toast {
+  position: relative;
+  margin-top: -18px;
+  margin-left: auto;
+  margin-right: 16px;
+  max-width: 390px;
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 15px;
+  box-shadow: 0 22px 38px -16px rgba(23, 17, 12, 0.65), 0 0 0 1.5px rgba(23, 17, 12, 0.12);
+  transform: rotate(-1.6deg);
+  z-index: 8;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: transform 0.3s var(--ease);
+}
+
+.tilted-secops-toast:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.secops-hash-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--orange);
+  color: var(--chalk);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Spec-Redline Dimension Callouts on Closing CTA */
+.spec-redline-box {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px dashed rgba(23, 17, 12, 0.42);
+  border-radius: 18px;
+  align-self: flex-start;
+}
+
+.spec-dim-tag {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Playable Footer Taint-Firewall Mini-Grid + Mechanical Keycaps */
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.firewall-widget {
+  background: rgba(255, 253, 248, 0.04);
+  border: 1px solid rgba(255, 253, 248, 0.12);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.firewall-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.fw-cell {
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(255, 253, 248, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+.fw-cell.is-taint {
+  background: var(--orange);
+  color: var(--chalk);
+}
+
+.fw-cell.is-clean {
+  background: rgba(211, 243, 91, 0.28);
+  color: var(--lime);
+}
+
+.fw-cell.is-shield {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 12px rgba(211, 243, 91, 0.45);
+}
+
+.keycap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.keycap-btn {
+  border: 1px solid rgba(255, 253, 248, 0.2);
+  border-bottom-width: 3px;
+  background: #251d16;
+  color: var(--chalk);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.keycap-btn:hover {
+  background: #33281e;
+}
+
+.keycap-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+@media (max-width: 1080px) {
+  .cp-3pane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-sidebar-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid rgba(23, 17, 12, 0.09);
+  }
+
+  .cp-rail-group-label {
+    display: none;
+  }
+
+  .cp-diff-pane {
+    border-left: 0;
+    border-top: 1px solid rgba(23, 17, 12, 0.12);
+  }
+
+  .token-instance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .iso-canvas-grid,
+  .footer-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tilted-secops-toast {
+    margin-top: 12px;
+    margin-right: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .token-instance-grid,
+  .do-dont-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
