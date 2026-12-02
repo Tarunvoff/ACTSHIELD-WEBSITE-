@@ -24,6 +24,18 @@ npm run build
 npm run preview
 ```
 
+## Deploying to Vercel
+
+Import this repository into Vercel and use these project settings:
+
+- **Framework Preset:** Vite
+- **Root Directory:** `./`
+- **Install Command:** `npm ci`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+Vite's Node.js requirement is declared in `package.json`. This landing page is a static frontend and does not require environment variables or serverless functions. Vercel can detect the Vite build automatically; no `vercel.json` is needed.
+
 ## Deterministic Visual QA Parameters
 
 - `?t=1.2` — Freezes the hero entrance timeline at `1.2s` for frame-accurate inspection.
